@@ -59,4 +59,14 @@ the code locally.
 The [Contributor's Guide](docs/contributing.md) provides more information on how
 to contribute to this repository.
 
+## NNDL Project Enhancements (Spring 2026)
+
+This repository was significantly extended for the CSCI 4366/6366 Neural Networks and Deep Learning final project. Our primary contributions to the baseline `sbsim` codebase include:
+
+1.  **Mathematical Validation & Loss Tracking:** Modified the core `train.py` loop to extract raw TensorFlow backpropagation metrics (`actor_loss` and `critic_loss`) directly from the Deep Learning graph and export them to the CSV metrics. This allowed us to prove algorithm convergence mathematically, rather than treating the neural network as a black box.
+2.  **Compute Scaling:** Altered the training pipeline to dynamically inject `learner_iterations` into the agent constructors, successfully scaling the optimization step to 500 gradient updates per simulation step for increased sample efficiency.
+3.  **Parallel Ablation Pipeline:** Designed a robust background-threaded shell execution pattern to run SAC and PPO agents simultaneously on the same Colab GPU instance. This guaranteed a perfectly controlled, 1-to-1 algorithm ablation study under identical hardware constraints.
+4.  **Cloud Persistence:** Re-engineered the output directory logic to stream all checkpoints, TensorBoard event files, and CSV metrics directly to Google Drive, ensuring data survived Google Colab's strict 12-hour maximum execution limit.
+5.  **Simulation Failsafe Bug Fix:** Injected custom `np.clip` bounds into `bounded_action_normalizer.py` to prevent floating-point anomalies from the continuous-action neural networks from crashing the underlying thermodynamic physics engine.
+
 ## [License](LICENSE)

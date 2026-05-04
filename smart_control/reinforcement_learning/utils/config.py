@@ -11,7 +11,9 @@ import numpy as np
 # do not remove
 from smart_control.reward.electricity_energy_cost import ElectricityEnergyCost
 from smart_control.reward.natural_gas_energy_cost import NaturalGasEnergyCost
+from smart_control.reward.adaptive_weight_reward import AdaptiveWeightRewardFunction
 from smart_control.reward.setpoint_energy_carbon_regret import SetpointEnergyCarbonRegretFunction
+from smart_control.reward.shaped_reward import ShapedRewardFunction
 from smart_control.simulator.air_handler import AirHandler
 from smart_control.simulator.boiler import Boiler
 from smart_control.simulator.building import MaterialProperties

@@ -40,3 +40,6 @@ smart_control/notebooks/.ipynb_checkpoints/
 
 # documentation site:
 docs_site
+
+# local experiment output:
+smart_control/reinforcement_learning/experiment_results/

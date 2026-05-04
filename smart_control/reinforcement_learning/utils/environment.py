@@ -1,5 +1,7 @@
 """Reinforcement learning environment."""
 
+import os
+
 import gin
 
 from smart_control.environment.environment import Environment
@@ -11,8 +13,15 @@ def load_environment(gin_config_file: str):
   # Global definition is required by Gin library to instantiate Environment.
   # global environment  # pylint: disable=global-variable-not-assigned
 
+  # Register the gin file's parent directory so gin's resource_reader can
+  # resolve relative `include` paths (e.g. include 'sim_config_1_day.gin').
+  # Without this, gin.parse_config_file() with an absolute path returns None
+  # from _parse_config_path → TypeError on dirname(None).
+  gin_dir = os.path.dirname(os.path.abspath(gin_config_file))
+
   with gin.unlock_config():
     gin.clear_config()
+    gin.add_config_file_search_path(gin_dir)
     gin.parse_config_file(gin_config_file)
     return Environment()  # pylint: disable=no-value-for-parameter
 

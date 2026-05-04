@@ -167,7 +167,7 @@ def populate_replay_buffer(
         current_run + 1,
         num_runs,
     )
-    replay_buffer.py_client.checkpoint()
+    replay_manager.save()
 
   # Final checkpoint and stats
   logger.info(
@@ -176,7 +176,7 @@ def populate_replay_buffer(
       total_steps,
   )
 
-  replay_buffer.py_client.checkpoint()
+  replay_manager.save()
   logger.info('Final replay buffer size: %d frames', replay_buffer.num_frames())
 
   return replay_buffer

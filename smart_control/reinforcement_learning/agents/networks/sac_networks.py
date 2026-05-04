@@ -114,8 +114,10 @@ class _TanhNormalProjectionNetworkWrapper(
 
   def call(self, inputs, **kwargs):
     kwargs['outer_rank'] = self.predefined_outer_rank
-    if 'step_type' in kwargs:
-      del kwargs['step_type']
+    # tf-agents Network dispatch passes these kwargs to all layers; strip the
+    # ones TanhNormalProjectionNetwork.call() does not accept.
+    kwargs.pop('step_type', None)
+    kwargs.pop('network_state', None)
     return super().call(
         inputs, **kwargs
     )
